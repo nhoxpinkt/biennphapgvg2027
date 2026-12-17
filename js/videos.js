@@ -1,3 +1,4 @@
+// Video giải thích 9:16 — chỉ hiển thị, danh sách ở data/videos.json
 // ---------- Video giải thích 9:16 (chỉ hiển thị) ----------
 // Danh sách video nằm ở data/videos.json — thầy sửa file đó, web tự đọc.
 // thumbnail để trống "" thì web tự lấy ảnh từ YouTube theo link.
@@ -42,7 +43,8 @@ async function viewVideos(){
     &&(!vidFilter.q||(v.title||'').toLowerCase().includes(vidFilter.q.toLowerCase())));
   if(!videos.length){
     $('#vbox').innerHTML=`<div class="panel vempty">
-     <span class="idisc">${icon('play')}</span><h3 style="justify-content:center">Video đầu tiên sắp lên sóng!</h3>
+     <img class="vemptyimg" src="assets/video-empty.webp" alt="Học sinh xem video thể dục trên điện thoại" width="1000" height="1000">
+     <h3 style="justify-content:center">Video đầu tiên sắp lên sóng!</h3>
      <p>Thầy đang sản xuất các video giải thích GDTC dạng dọc 9:16.<br>Trong lúc chờ, em ghé phần <a href="#grades">Học theo lớp</a> và <a href="#quiz">Kiểm tra &amp; trò chơi</a> nhé.</p></div>`;
     return;
   }

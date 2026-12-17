@@ -12,19 +12,28 @@ index.html            Trang chính (mở file này)
 css/style.css         Giao diện
 js/icons.js           Bộ icon thể thao SVG
 js/app.js             Khung ứng dụng, trang chủ, điều hướng
-js/lessons.js         Học theo lớp
-js/muscles.js         Bản đồ cơ
-js/exercises.js       Thư viện bài tập
-js/pathway.js         Lộ trình của em + đồng hồ
-js/games.js           Kiểm tra & trò chơi
+js/lessons.js         Học theo lớp + bài học
+js/muscles.js         Bản đồ cơ tương tác
+js/exercises.js       Thư viện + chi tiết bài tập
+js/pathway.js         Lộ trình tự rèn luyện + đồng hồ
 js/videos.js          Hiển thị video (đọc data/videos.json)
+js/quiz.js            Phòng kiểm tra, giấy khen, trò chơi
 data/videos.json      ★ Danh sách video — thầy sửa file này
 data/curriculum.js    Nội dung bài học lớp 6–9
-data/muscles.js       Dữ liệu 14 nhóm cơ
 data/exercises.js     Dữ liệu 60 bài tập
-data/games.js         Câu hỏi/trò chơi
+data/muscles.js       Dữ liệu 14 nhóm cơ
+data/games.js         Câu hỏi đúng–sai, ghép cặp, vòng quay
 assets/logo.png       Logo Sân Tập Số
-assets/exercises/     GIF và hình minh họa bài tập
+assets/lessons/       Ảnh AI riêng cho từng bài học (32 ảnh, g<lớp>-<số bài>.webp)
+assets/hero-home.webp Ảnh banner trang chủ
+assets/section-*.webp Ảnh thẻ 6 mục chính ở trang chủ
+assets/muscle-front.webp / muscle-back.webp  Giải phẫu cơ mặt trước / mặt sau
+assets/pathway-hero.webp, focus-*.webp  Ảnh lộ trình và 5 mục tiêu tập luyện
+assets/exam-entry.webp, medal-*.webp, game-*.webp  Ảnh phòng kiểm tra, huy chương, trò chơi
+assets/video-empty.webp  Ảnh mục Video khi chưa có video
+assets/certificate.webp  Mẫu giấy khen phòng kiểm tra (1920×1350)
+assets/fonts/         Font tiếng Việt Be Vietnam Pro (tự host)
+assets/exercises/     GIF, hình minh họa và poster bài tập (posters/)
 ```
 
 Dữ liệu bài học/bài tập để dạng `.js` để mở trực tiếp bằng trình duyệt vẫn chạy;
@@ -64,7 +73,7 @@ dán xuống dưới (nhớ dấu phẩy giữa hai khối) rồi sửa nội du
   Muốn dùng ảnh riêng thì điền link ảnh hoặc đường dẫn ảnh trong thư mục,
   ví dụ `"assets/anh-bia-video-1.jpg"`.
 
-Sau khi sửa xong, tải lại file `data/videos.json` lên GitHub là học sinh thấy video mới.
+Sau khi sửa xong, commit + push bằng GitHub Desktop là học sinh thấy video mới.
 
 ### Gợi ý chủ đề video 9:16
 
@@ -83,16 +92,16 @@ Sau khi sửa xong, tải lại file `data/videos.json` lên GitHub là học si
 
 ## Đưa lên GitHub Pages
 
-1. Tạo một repository mới trên GitHub (ví dụ `san-tap-so`).
-2. Giải nén file zip, tải **toàn bộ nội dung bên trong thư mục** (index.html,
-   css, js, data, assets, README.md) lên repository — giữ nguyên cấu trúc thư mục.
-   Cách dễ nhất: vào repo → **Add file → Upload files** → kéo thả tất cả một lần.
-   (Cả gói có 96 file, dưới giới hạn 100 file/lần tải của GitHub nên kéo một lần là đủ.
-   Đừng kéo cả thư mục `san-tap-so-gdtc-thcs` vào, chỉ kéo nội dung bên trong nó.)
-3. Vào **Settings → Pages**, mục Branch chọn `main` và thư mục `/ (root)`, bấm Save.
-4. Chờ 1–2 phút, mở link `https://<tên-github>.github.io/san-tap-so/`.
+1. Giải nén file zip, chép **toàn bộ nội dung bên trong thư mục** (index.html,
+   css, js, data, assets, README.md) vào thư mục repository trên máy —
+   giữ nguyên cấu trúc thư mục, không chép thêm một lớp thư mục lồng nhau.
+2. Mở **GitHub Desktop**: kiểm tra danh sách file thay đổi, ghi nội dung commit
+   (ví dụ "Cập nhật Sân Tập Số"), bấm **Commit to main** rồi **Push origin**.
+3. Lần đầu: vào repo trên GitHub → **Settings → Pages**, Branch chọn `main`,
+   thư mục `/ (root)`, bấm Save.
+4. Chờ 1–2 phút, mở link `https://<tên-github>.github.io/<tên-repo>/`.
    Nếu chưa thấy bản mới, bấm **Ctrl+F5** để tải lại.
-5. Mỗi lần thêm video: chỉ cần sửa và tải lại `data/videos.json`.
+5. Mỗi lần thêm video: chỉ cần sửa `data/videos.json` rồi commit + push.
 
 ## Nguồn dữ liệu & hình ảnh
 

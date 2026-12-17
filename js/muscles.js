@@ -1,39 +1,52 @@
-// ---------- Muscle map ----------
-const ZONES={
- front:[["vai",52,92,20,16],["vai",148,92,20,16],["ngực",100,118,34,20],["tay trước",36,148,13,26],["tay trước",164,148,13,26],
- ["cẳng tay",28,205,11,26],["cẳng tay",172,205,11,26],["bụng",100,172,24,30],["gấp hông",80,212,16,12],["gấp hông",120,212,16,12],
- ["đùi trước",76,268,20,42],["đùi trước",124,268,20,42],["đùi trong",100,258,10,30],["bắp chân",76,352,15,34],["bắp chân",124,352,15,34]],
- back:[["lưng trên",100,118,34,26],["tay sau",36,148,13,26],["tay sau",164,148,13,26],
- ["cẳng tay",28,205,11,26],["cẳng tay",172,205,11,26],["lưng dưới",100,176,24,24],["mông",100,220,32,20],
- ["đùi sau",76,272,20,40],["đùi sau",124,272,20,40],["bắp chân",76,352,15,34],["bắp chân",124,352,15,34],
- ["vai",52,92,20,16],["vai",148,92,20,16]]
+// Bản đồ cơ: ảnh giải phẫu AI mặt trước / mặt sau riêng + điểm bấm
+// Bản đồ cơ: ảnh giải phẫu AI (mặt trước / mặt sau) + điểm bấm trong suốt
+// Tọa độ điểm bấm (%) trên từng hình riêng — đã hiệu chỉnh theo ảnh muscle-front/back
+const HOTSPOTS_FRONT={
+ "vai":[[37,21],[63,21]],
+ "ngực":[[50,25.5]],
+ "tay trước":[[34.5,30],[65.5,30]],
+ "cẳng tay":[[32,40],[68,40]],
+ "bụng":[[50,36]],
+ "gấp hông":[[45,45],[55,45]],
+ "đùi trước":[[45,60],[55,60]],
+ "đùi trong":[[50,57]],
+ "bắp chân":[[45,79],[55,79]]
 };
-function bodySVG(view,sel){
- const zones=ZONES[view].map(z=>`<ellipse class="zone ${z[0]===sel?'sel':''}" data-m="${z[0]}" cx="${z[1]}" cy="${z[2]}" rx="${z[3]}" ry="${z[4]}"><title>${z[0]}</title></ellipse>`).join('');
- return `<svg viewBox="0 0 200 420" width="100%" style="max-width:300px" role="img" aria-label="Bản đồ cơ ${view==='front'?'mặt trước':'mặt sau'}">
- <circle cx="100" cy="38" r="26" fill="#bfe0ff"/>
- <path d="M62 78 Q100 62 138 78 L146 150 Q148 205 128 225 L124 320 L118 398 L96 398 L100 300 L104 398 L82 398 L76 320 L72 225 Q52 205 54 150 Z" fill="#dcefff" stroke="#0090ff" stroke-width="3"/>
- <path d="M62 84 L34 150 L24 215" stroke="#c9e6ff" stroke-width="24" stroke-linecap="round" fill="none"/>
- <path d="M138 84 L166 150 L176 215" stroke="#c9e6ff" stroke-width="24" stroke-linecap="round" fill="none"/>
- ${zones}</svg>`;
-}
+const HOTSPOTS_BACK={
+ "vai":[[37,21],[63,21]],
+ "tay sau":[[34.5,30],[65.5,30]],
+ "cẳng tay":[[32,40],[68,40]],
+ "lưng trên":[[50,27]],
+ "lưng dưới":[[50,38]],
+ "mông":[[50,48]],
+ "đùi sau":[[45,60],[55,60]],
+ "bắp chân":[[45,77],[55,77]]
+};
 let selMuscle='đùi trước';
 function viewMuscles(){
  const m=DATA.muscles.find(x=>x[0]===selMuscle);
  const rel=DATA.exercises.filter(e=>e.primary.includes(selMuscle)||e.secondary.includes(selMuscle));
+ const spotsFor=side=>Object.entries(side==='front'?HOTSPOTS_FRONT:HOTSPOTS_BACK)
+   .flatMap(([name,pts])=>pts.map(p=>`<button class="hotspot ${name===selMuscle?'sel':''}" data-m="${name}" style="left:${p[0]}%;top:${p[1]}%" title="${name}" aria-label="Nhóm cơ ${name}"><span></span></button>`)).join('');
  app.innerHTML=`<h2 class="sec"><span class="idisc">${icon('muscle')}</span>Bản đồ cơ tương tác</h2>
- <p class="sub">Bấm vào vùng cơ màu xanh sáng trên hình (mặt trước / mặt sau) để tìm hiểu cơ đó và bài tập phù hợp.</p>
- <div class="musclewrap">
-  <div class="bodybox"><h3>Mặt trước</h3><div id="bf">${bodySVG('front',selMuscle)}</div></div>
-  <div class="bodybox"><h3>Mặt sau</h3><div id="bb">${bodySVG('back',selMuscle)}</div></div>
+ <p class="sub">Bấm vào điểm sáng trên hình cơ thể hoặc chọn tên nhóm cơ để tìm hiểu cơ đó làm gì, liên quan bài học nào và tập bài gì cho khỏe.</p>
+ <div class="musclelayout">
+  <div class="musclefigs">
+   <figure class="musclefig"><img src="assets/muscle-front.webp" alt="Giải phẫu cơ mặt trước" width="900" height="1400">${spotsFor('front')}<figcaption>MẶT TRƯỚC</figcaption></figure>
+   <figure class="musclefig"><img src="assets/muscle-back.webp" alt="Giải phẫu cơ mặt sau" width="900" height="1400">${spotsFor('back')}<figcaption>MẶT SAU</figcaption></figure>
+  </div>
+  <aside class="muscleinfo">
+   <div class="selbadge2">${icon('muscle')} ${esc(selMuscle)}</div>
+   <div class="chipbox">${DATA.muscles.map(x=>`<button class="chip ${x[0]===selMuscle?'sel':''}" data-chip="${x[0]}">${x[0]}</button>`).join('')}</div>
+   <div class="panel"><h3>${icon('muscle')} Nhóm cơ: ${esc(m[0])}</h3>
+   <p><b>Chức năng:</b> ${esc(m[2])}</p><p><b>Liên quan bài học GDTC:</b> ${esc(m[3])}</p>
+   <p><b>${rel.length} bài tập</b> trong thư viện tác động đến nhóm cơ này — xem danh sách bên dưới.</p></div>
+  </aside>
  </div>
- <div style="margin:14px 0">${DATA.muscles.map(x=>`<button class="chip ${x[0]===selMuscle?'sel':''}" data-chip="${x[0]}">${x[0]}</button>`).join('')}</div>
- <div class="panel"><h3>${icon('muscle')} Nhóm cơ: ${esc(m[0])}</h3>
- <p><b>Chức năng:</b> ${esc(m[2])}</p><p><b>Liên quan bài học GDTC:</b> ${esc(m[3])}</p>
- <p><b>${rel.length} bài tập</b> trong thư viện tác động đến nhóm cơ này:</p></div>
- <div class="exgrid">${rel.map(exCard).join('')||'<p>Chưa có bài tập riêng, hãy xem thư viện bài tập.</p>'}</div>`;
- const pick=name=>{selMuscle=name;viewMuscles();window.scrollTo({top:0,behavior:'smooth'})};
- app.querySelectorAll('.zone').forEach(z=>z.onclick=()=>pick(z.dataset.m));
+ <h2 class="sec"><span class="idisc">${icon('dumbbell')}</span>Bài tập cho nhóm cơ ${esc(selMuscle)}</h2>
+ <div class="exgrid">${rel.map(e=>exCard(e,'#muscles','Bản đồ cơ')).join('')||'<p>Chưa có bài tập riêng, hãy xem thư viện bài tập.</p>'}</div>`;
+ const pick=name=>{selMuscle=name;const y=window.scrollY;viewMuscles();window.scrollTo(0,y)};
+ app.querySelectorAll('.hotspot').forEach(z=>z.onclick=()=>pick(z.dataset.m));
  app.querySelectorAll('[data-chip]').forEach(c=>c.onclick=()=>pick(c.dataset.chip));
 }
 

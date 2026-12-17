@@ -1,4 +1,4 @@
-// Dữ liệu trò chơi: đúng–sai, ghép cặp thuật ngữ, vòng quay thử thách.
+// Dữ liệu trò chơi: đúng–sai, ghép cặp, vòng quay
 window.STS_DATA = window.STS_DATA || {};
 STS_DATA.games = {
  "truefalse": [

@@ -86,3 +86,5 @@ STS_DATA.muscles = [
   "Chạy ngắn, nhảy xa/cao, bóng đá"
  ]
 ];
+// Dữ liệu trò chơi: đúng–sai, ghép cặp thuật ngữ, vòng quay thử thách.
+window.STS_DATA = window.STS_DATA || {};

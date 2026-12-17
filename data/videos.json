@@ -1,0 +1,16 @@
+[
+  {
+    "title": "VÍ DỤ — Vì sao phải khởi động trước khi tập? (thay bằng video của thầy)",
+    "youtube": "",
+    "grade": "Chung",
+    "description": "Dán link YouTube vào ô youtube ở trên là video hiện lên. Để trống thumbnail thì web tự lấy ảnh từ YouTube.",
+    "thumbnail": ""
+  },
+  {
+    "title": "VÍ DỤ — Chạy 60 m: xuất phát sao cho nhanh (lớp 6)",
+    "youtube": "",
+    "grade": 6,
+    "description": "Mỗi video là một khối { } như thế này. Muốn thêm video thì sao chép một khối, dán xuống dưới và sửa lại.",
+    "thumbnail": ""
+  }
+]
